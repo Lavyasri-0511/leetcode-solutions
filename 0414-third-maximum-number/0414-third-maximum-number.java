@@ -1,30 +1,23 @@
 class Solution {
     public int thirdMax(int[] nums) {
-        Long first = null;
-        Long second = null;
-        Long third = null;
+        long first=Long.MIN_VALUE;
+        long second=Long.MIN_VALUE;
+        long third=Long.MIN_VALUE;
 
-        for (int n : nums) {
-            long num = n;
-
-            if ((first != null && num == first) ||
-                (second != null && num == second) ||
-                (third != null && num == third)) {
+        for(int num:nums) {
+            if(num==first || num==second || num==third)
                 continue;
-            }
-
-            if (first == null || num > first) {
-                third = second;
-                second = first;
-                first = num;
-            } else if (second == null || num > second) {
-                third = second;
-                second = num;
-            } else if (third == null || num > third) {
-                third = num;
+            else if(num>first) {
+                third=second;
+                second=first;
+                first=num;
+            } else if(num>second) {
+                third=second;
+                second=num;
+            } else if(num>third) {
+                third=num;
             }
         }
-
-        return third == null ? first.intValue() : third.intValue();
+        return third==Long.MIN_VALUE?(int)first:(int)third;
     }
 }
